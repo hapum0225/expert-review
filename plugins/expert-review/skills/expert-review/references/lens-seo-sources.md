@@ -8,7 +8,7 @@
 |---|---|---|
 | E1 | robots는 숨기는 수단이 아님 — 숨기려면 noindex나 로그인 · robots로 막으면 noindex를 못 읽음 · 막힌 JS는 렌더링 안 됨 · Next.js 페이지의 robots는 레이아웃 값을 통째로 대체 | G1 G2 G3 G8 N1 N3 |
 | E2 | 사이트맵은 발견을 도울 뿐 색인 보장 아님 · 약 500쪽 이하 · 내부 링크 충분하면 필수 아님 · priority · changefreq 무시 · lastmod는 검증 가능할 때만(Bing도 실제 수정 시각) · Next.js 예시는 `new Date()` | G4 G5 B1 N2 |
-| E3 | 렌더링은 자원 여유가 있을 때 · 서버 측 렌더링은 여전히 좋은 방법 · metadata는 서버 컴포넌트에서만 · HTML만 읽는 봇에는 head에 블로킹 제공(네이버 Yeti 포함 — 원문 대조 필요) | G8 G9 N1 N4 N10 N11 |
+| E3 | 렌더링은 자원 여유가 있을 때 · 서버 측 렌더링은 여전히 좋은 방법 · metadata는 서버 컴포넌트에서만 · HTML만 읽는 봇에는 head에 블로킹 제공(네이버 Yeti 포함 — 원문 대조 필요) · ③ 사전 렌더 경로의 `useSearchParams`는 상위 `Suspense` 경계 필요(2026-11-29 요지 보탬) | G8 G9 N1 N4 N10 N11 N12 |
 | E4 | title은 페이지마다 고유 · 간결 · description은 고유가 도움 · keywords 메타 미사용 · template에는 default 필수 · metadata와 generateMetadata 동시 금지 | G24 G25 G27 N1 |
 | E5 | canonical은 강한 신호 · 사이트맵은 약한 신호 · 절대 주소 · 서버 영구 리디렉션 | G6 G7 G13 N1 |
 | E6 | JSON-LD 권장 · 보이는 내용과 일치 · 필수 속성 없으면 리치 결과 자격 없음 · 지원 유형 목록에 FAQ 없음(2026-05-07 중단 · 2026-06-15 문서 삭제) · `<` 이스케이프 | G17~G22 G35 N5 X1 |
@@ -74,6 +74,7 @@
 | N9 | Next.js Link | https://nextjs.org/docs/app/api-reference/components/link | 2026-08-25 |
 | N10 | Next.js htmlLimitedBots | https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots | 2025-10-03 |
 | N11 | Next.js 기본 HTML 제한 봇 목록(소스) | https://raw.githubusercontent.com/vercel/next.js/canary/packages/next/src/shared/lib/router/utils/html-bots.ts | |
+| N12 | Next.js useSearchParams(Behavior › Prerendering — E3 ③ 근거 · 2026-11-27 열람) | https://nextjs.org/docs/app/api-reference/functions/use-search-params | 2026-11-06 |
 | X1 | schema.org 시작 가이드 | https://schema.org/docs/gs.html | |
 | X2 | web.dev Core Web Vitals | https://web.dev/articles/vitals | 2024-10-31 |
 | X3 | web.dev 제목과 구역 | https://web.dev/learn/html/headings-and-sections | 2022-09-27 |
